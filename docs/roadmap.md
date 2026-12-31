@@ -4,10 +4,18 @@ The [architecture](architecture.md) defines the target behavior. Each milestone
 below has an observable outcome. Deliver working UI, HTTP and database changes
 together when a feature crosses those boundaries.
 
-## Current milestone
+## Milestone 2 in progress — Local startup
 
-The MVP design is agreed. Repository preparation ends with the first local
-commit. Application development starts at milestone 2.
+The design and repository setup are complete. Follow the [backend instructions](../README.md#run-the-backend)
+to reproduce the first two checks.
+
+- [x] Build the backend with the Maven Wrapper on Java 21 and pass the context test.
+- [x] Start the JAR and confirm that the server responds on port 8080.
+- [ ] Start PostgreSQL with Docker Compose and connect the backend.
+- [ ] Verify that Flyway runs against PostgreSQL.
+- [ ] Start the React frontend and verify that Vite forwards API requests.
+
+## Milestones and acceptance criteria
 
 | # | Milestone | Acceptance criteria |
 | --- | --- | --- |

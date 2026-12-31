@@ -4,9 +4,45 @@ A web application for a support team to track customer requests from submission
 to closure. Customers report problems, agents work through a shared queue, and
 administrators manage accounts and assignments.
 
-**Project status** — The architecture and MVP scope are agreed. This repository
-currently contains the design and implementation plan. Application code, build
-scripts, automated tests and a runnable demo are still to come.
+**Current status** — The Spring Boot backend starts locally and has a test
+that loads the Spring application context. The ticket API, database integration
+and frontend are planned. There is no interactive demo yet.
+
+## Run the backend
+
+Use JDK 21. The Maven Wrapper downloads Maven and dependencies on the first
+build, which requires internet access. This version runs without Docker or a
+database.
+
+If you have multiple JDKs on macOS, select Java 21 for this terminal with
+`export JAVA_HOME="$(/usr/libexec/java_home -F -v 21)"`.
+
+From the repository root, check that the wrapper reports Java 21, run the
+tests and build the executable JAR.
+
+```sh
+cd backend
+./mvnw --version
+./mvnw verify
+```
+
+After `BUILD SUCCESS`, start the server from the same directory.
+
+```sh
+java -jar target/backend-0.0.1-SNAPSHOT.jar --server.address=127.0.0.1
+```
+
+Wait for `Started BackendApplication`. In another terminal, check the response.
+
+```sh
+curl -i -H 'Accept: application/json' http://127.0.0.1:8080/
+```
+
+Expect **HTTP 404**. The server accepts requests, but the application has no
+handler for `GET /` yet. Press `Ctrl+C` in the server terminal to stop it.
+
+To run just the tests, use `./mvnw test` from `backend/`. On Windows PowerShell,
+use `.\mvnw.cmd` in place of `./mvnw`.
 
 ## Planned workflow
 
@@ -18,14 +54,14 @@ scripts, automated tests and a runnable demo are still to come.
 
 ## Technology choices
 
-| Area | Planned stack |
-| --- | --- |
-| Backend | Java 21, Spring Boot 4.x, Spring MVC, Spring Security, Maven Wrapper |
-| Data | PostgreSQL, Spring Data JPA, Hibernate, Flyway |
-| Frontend | React, TypeScript, Vite, React Router, Fetch API, CSS Modules |
-| API | REST, JSON, OpenAPI |
-| Testing | JUnit 6, Mockito, MockMvc, Testcontainers |
-| Local development and CI | Docker Compose, GitHub Actions |
+| Area | In use | Planned |
+| --- | --- | --- |
+| Backend | Java 21, Spring Boot 4.2.1, Spring MVC, Maven Wrapper | Spring Security |
+| Data | — | PostgreSQL, Spring Data JPA, Hibernate, Flyway |
+| Frontend | — | React, TypeScript, Vite, React Router, Fetch API, CSS Modules |
+| API | — | REST, JSON, OpenAPI |
+| Testing | JUnit 6, Spring Boot Test | Mockito, MockMvc, Testcontainers |
+| Local development and CI | — | Docker Compose, GitHub Actions |
 
 ## Documentation
 
@@ -33,8 +69,7 @@ scripts, automated tests and a runnable demo are still to come.
   permissions and the proposed REST API.
 - [Roadmap](docs/roadmap.md) defines acceptance criteria for each milestone.
 
-## Running, testing and demo
+## Demo data
 
-The first runnable milestone will include verified startup and test commands.
 The demo will use fictional accounts and tickets. Keep local credentials in
 environment variables and use only placeholders in shared configuration examples.
