@@ -1,8 +1,9 @@
 # Architecture
 
 This document records the agreed MVP design. The [roadmap](roadmap.md) tracks
-implementation. HTTP contracts and physical database details remain drafts
-until reviewed for their respective milestones.
+implementation. The [OpenAPI specification](openapi.yaml) describes the
+implemented API. Planned endpoints and database details remain drafts until
+reviewed for their respective milestones.
 
 ## System boundaries
 
@@ -132,10 +133,18 @@ The client obtains a token before its first write and refreshes it after login
 and logout. Invalidate affected sessions after account blocking or role changes.
 The server checks permissions on every protected operation.
 
-## Draft REST API
+## REST API
 
-All paths below are relative to `/api`. Publish OpenAPI definitions alongside
-the first implemented endpoints.
+### Implemented health check
+
+For `GET /api/health`, Spring MVC calls `HealthController.getHealth()` and
+serializes the returned `HealthResponse` record as `{"status":"UP"}`. The
+controller needs no service or repository because the check only confirms
+that the HTTP layer responds. It does not check database connectivity.
+
+### Planned endpoints
+
+All paths in the table are relative to `/api`.
 
 | Method | Path | Purpose |
 | --- | --- | --- |

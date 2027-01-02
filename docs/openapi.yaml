@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: Support Ticket Management System API
+  version: 0.0.1-SNAPSHOT
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Check whether the backend responds to HTTP requests
+      description: This check does not access the database or external services.
+      responses:
+        '200':
+          description: The backend is responding.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: UP
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum: [UP]
