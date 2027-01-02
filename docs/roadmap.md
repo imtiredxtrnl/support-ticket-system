@@ -7,10 +7,12 @@ together when a feature crosses those boundaries.
 ## Milestone 2 in progress — Local startup
 
 The design and repository setup are complete. Follow the [backend instructions](../README.md#run-the-backend)
-to reproduce the first two checks.
+to reproduce the completed checks.
 
 - [x] Build the backend with the Maven Wrapper on Java 21 and pass the context test.
 - [x] Start the JAR and confirm that the server responds on port 8080.
+- [x] Verify that `GET /api/health` returns HTTP 200 and `{"status":"UP"}` with
+  MockMvc and document the response in [OpenAPI](openapi.yaml).
 - [ ] Start PostgreSQL with Docker Compose and connect the backend.
 - [ ] Verify that Flyway runs against PostgreSQL.
 - [ ] Start the React frontend and verify that Vite forwards API requests.
@@ -36,7 +38,7 @@ to reproduce the first two checks.
 
 - Add unit tests for domain rules and integration tests for HTTP, access control
   and PostgreSQL as each feature lands. Cover rejected actions and boundaries.
-- Document HTTP contracts in OpenAPI from the first endpoint. Keep startup and
+- Update [OpenAPI](openapi.yaml) with each HTTP contract change. Keep startup and
   test commands current. Add CI when the first build is available.
 - Check forms, keyboard navigation, narrow layouts, loading, empty and error
   states with each user-facing change.
